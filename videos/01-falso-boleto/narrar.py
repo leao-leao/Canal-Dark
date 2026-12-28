@@ -20,7 +20,7 @@ for i, f in enumerate(falas):
     frase.append(f)
     if f[-1] not in '.?!' and i < len(falas) - 1:
         continue
-    som, sr = k.create(' '.join(frase), voice='pf_dora', speed=0.95, lang='pt-br')
+    som, sr = k.create(' '.join(frase), voice='pm_santa', speed=0.95, lang='pt-br')
     som = np.concatenate([som, np.zeros(int(sr * 0.3), dtype=som.dtype)])
     dur, total = len(som) / sr, sum(map(len, frase))
     for linha in frase:
