@@ -41,7 +41,7 @@ h1,h3,small,.selo,b,#marca{font-family:T;font-weight:400}h1{font-size:96px;text-
 #barra{position:absolute;top:0;left:0;height:14px;background:#FFD23F}
 .card{background:#fff;color:#111;border-radius:32px;padding:60px;font-size:48px;position:relative;line-height:1.7}
 .card h3{font-size:64px}.card small{font-size:28px;color:#667}
-.selo{position:absolute;right:40px;top:40px;transform:rotate(-14deg);border:12px solid #FF4D4D;color:#FF4D4D;font-size:110px;padding:0 30px;background:#fffd}
+.selo{position:absolute;right:40px;bottom:20px;transform:rotate(-14deg);border:12px solid #FF4D4D;color:#FF4D4D;font-size:110px;padding:0 30px;background:#fffd}
 .troca,.alvo{border:8px solid #FF4D4D;border-radius:18px;padding:16px 24px;margin-top:24px;color:#C81E1E}.troca{font-size:40px}
 .lista{display:flex;flex-direction:column;gap:30px}.lista div{background:#1B2540;border-radius:24px;padding:36px;font-size:46px;display:flex;gap:30px;align-items:center}.lista b{color:#FFD23F;font-size:56px}
 .grande{font-size:58px;text-align:center;line-height:1.4}`;
