@@ -1,4 +1,4 @@
-// Gera o vídeo (sem narração) e a legenda .srt. Uso: FONTS=<node_modules/@fontsource> node gerar.js
+// Gera o vídeo (com narração, se houver tempos.json) e a legenda .srt. Uso: FONTS=<node_modules/@fontsource> node gerar.js
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const { spawn } = require('child_process');
@@ -20,14 +20,17 @@ const cenas = [
   [`<div class="card"><small>APP DO BANCO · SIMULAÇÃO</small><h3>Confirmar pagamento</h3><p>Valor: R$ 189,90</p>
     <div class="alvo">Beneficiário<br><b>Fulano Pagamentos</b></div></div>`, ['Antes de confirmar,', 'olhe o nome de quem vai receber.', 'Se não for a empresa que você espera,', 'não pague.']],
   [titulo('Segunda via', 'com segurança') + lista(['Não use link de mensagem', 'Abra o site ou app oficial', 'Gere o boleto por lá']), ['E não peça segunda via por link', 'recebido em mensagem.', 'Entre você mesmo no site', 'ou no aplicativo oficial.']],
+  [titulo('Sinais de', 'alerta') + lista(['Desconto bom demais', 'Pressa para pagar', 'Número desconhecido', 'Erros no texto ou no e-mail']), ['Desconfie de desconto bom demais,', 'de pressa para pagar', 'e de boleto enviado por número desconhecido.', 'Confira também o endereço do e-mail', 'e os erros no texto.', 'Na dúvida, não pague', 'antes de falar com a empresa.']],
   [titulo('Já', 'pagou?') + lista(['Avise seu banco na hora', 'Guarde boleto, comprovante e mensagens', 'Registre um boletim de ocorrência']), ['Já pagou? Avise seu banco na hora,', 'guarde o boleto, o comprovante e as mensagens', 'e registre um boletim de ocorrência.', 'Recuperar não é garantido,', 'então não espere.']],
   [titulo('Salve e', 'compartilhe') + '<p class="grande">Mande para quem paga as contas na sua casa</p>', ['Salve este vídeo e mande', 'para quem paga as contas na sua casa.']],
 ];
 
-let t = 0; const falas = [], blocos = [];
+// com narração (tempos.json, de narrar.py) os tempos seguem a voz
+const tj = path.join(__dirname, 'tempos.json'), voz = fs.existsSync(tj) ? JSON.parse(fs.readFileSync(tj)) : null;
+let t = 0, n = 0; const falas = [], blocos = [];
 for (const [visual, linhas] of cenas) {
   const ini = t;
-  for (const l of linhas) { const d = Math.max(1.6, l.split(' ').length / 2.4 + 0.25); falas.push([t, t + d, l]); t += d; }
+  for (const l of linhas) { const d = voz ? voz[n][1] - voz[n][0] : Math.max(1.6, l.split(' ').length / 2.4 + 0.25); n++; falas.push([t, t + d, l]); t += d; }
   blocos.push([ini, t, visual]);
 }
 const total = t;
@@ -54,11 +57,12 @@ const srt = s => { const ms = Math.round(s * 1000), p = (n, w = 2) => String(n).
   await p.setContent(`<style>${css}</style><body><div id="barra"></div><div id="marca">GOLPE <span class="y">MAPEADO</span></div><div id="cena"></div><div id="fala"></div></body>`);
   await p.evaluate(() => document.fonts.ready);
   const ff = spawn(process.env.FFMPEG || 'ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-',
+    ...(voz ? ['-i', path.join(__dirname, 'narracao.wav'), '-c:a', 'aac', '-b:a', '160k', '-af', 'loudnorm=I=-14:TP=-1.5', '-ar', '48000'] : []),
     '-c:v', 'libx264', '-crf', '21', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', path.join(__dirname, 'falso-boleto.mp4')], { stdio: ['pipe', 'inherit', 'inherit'] });
   for (let f = 0; f < Math.ceil(total * FPS); f++) {
     const s = f / FPS;
-    const i = blocos.findIndex(([a, z]) => s >= a && s < z), [a, , visual] = blocos[i];
-    const fala = falas.find(([x, y]) => s >= x && s < y)[2];
+    const i = blocos.findIndex(([a, z]) => s >= a && s < z + 1e-6), [a, , visual] = blocos[i];
+    const fala = (falas.find(([x, y]) => s >= x && s < y) || falas.at(-1))[2];
     await p.evaluate(([i, visual, fala, k, prog]) => {
       const c = document.getElementById('cena');
       if (c.dataset.i !== String(i)) { c.innerHTML = visual; c.dataset.i = i; }
