@@ -12,8 +12,14 @@ Horário: 18h33 (Brasília). Instagram: automático. TikTok: vai como rascunho, 
 | ter 05/01 | Pix por engano | videos/06-pix-por-engano/pix-por-engano.mp4 |
 | qui 07/01 | Falso comprovante | videos/07-falso-comprovante/falso-comprovante.mp4 |
 | sex 08/01 | Código do WhatsApp | videos/08-codigo-do-whatsapp/codigo-do-whatsapp.mp4 |
-
-A partir de 11/01: semanas 3 e 4 (vídeos ainda não produzidos).
+| seg 11/01 | Loja falsa | videos/09-loja-falsa/loja-falsa.mp4 |
+| ter 12/01 | QR Code adulterado | videos/10-qr-code-adulterado/qr-code-adulterado.mp4 |
+| qui 14/01 | Emprego de tarefas | videos/11-emprego-de-tarefas/emprego-de-tarefas.mp4 |
+| sex 15/01 | Empréstimo com taxa | videos/12-emprestimo-com-taxa/emprestimo-com-taxa.mp4 |
+| seg 18/01 | Rotativo do cartão | videos/13-rotativo-do-cartao/rotativo-do-cartao.mp4 |
+| ter 19/01 | Parcelamento sem juros | videos/14-parcelamento-sem-juros/parcelamento-sem-juros.mp4 |
+| qui 21/01 | Nome negativado | videos/15-nome-negativado/nome-negativado.mp4 |
+| sex 22/01 | Valores a receber | videos/16-valores-a-receber/valores-a-receber.mp4 |
 
 ## Legendas
 Hashtags sempre com `#` (nunca `%23`).
@@ -31,3 +37,19 @@ Hashtags sempre com `#` (nunca `%23`).
 **Falso comprovante:** Ele mostrou o comprovante, mas o dinheiro não caiu. Confira o extrato, não a imagem. #golpe #pix #comprovantefalso #empreendedor
 
 **Código do WhatsApp:** Esses 6 números entregam sua conta. Ative a confirmação em duas etapas. #golpe #whatsapp #segurancadigital
+
+**Loja falsa:** 70% de desconto e a loja nem existe. Pesquise o CNPJ e as reclamações. #golpe #lojafalsa #comprasonline #segurancadigital
+
+**QR Code adulterado:** Colaram um QR Code em cima do verdadeiro. Confira o nome antes de confirmar. #golpe #qrcode #pix #segurancadigital
+
+**Emprego de tarefas:** Se pedem depósito para liberar ganhos, é golpe. #golpe #rendaextra #emprego #segurancadigital
+
+**Empréstimo com taxa:** Pagar para receber empréstimo? Pare. #golpe #emprestimo #credito #financaspessoais
+
+**Rotativo do cartão:** Pagar o mínimo sai caro. Compare opções antes de deixar a fatura rolar. #cartaodecredito #rotativo #dividas #financaspessoais
+
+**Parcelamento sem juros:** Sem juros? Pergunte o preço à vista. #parcelamento #consumoconsciente #dinheiro #financaspessoais
+
+**Nome negativado:** Sua dívida não fica no cadastro para sempre, mas sair dele não é quitar. #nomesujo #dividas #direitodoconsumidor #financaspessoais
+
+**Valores a receber:** Consulte só no site oficial: valoresareceber.bcb.gov.br #valoresareceber #dinheiroesquecido #bancocentral #financaspessoais
